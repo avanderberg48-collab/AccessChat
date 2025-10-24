@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessChat - Accessible Chat for Everyone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/accessibility.css">
+</head>
+<body>
+    <!-- Skip to main content link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Accessibility Settings Button -->
+    <button id="accessibility-btn" class="accessibility-btn" aria-label="Open accessibility settings" title="Accessibility Settings (Alt+A)">
+        <span aria-hidden="true">♿</span> Accessibility
+    </button>
+
+    <!-- Accessibility Settings Panel -->
+    <div id="accessibility-panel" class="accessibility-panel" role="region" aria-label="Accessibility Settings" hidden>
+        <div class="accessibility-panel-content">
+            <h2>Accessibility Settings</h2>
+            <button id="close-accessibility" class="close-btn" aria-label="Close accessibility settings">×</button>
+            
+            <div class="setting-group">
+                <label for="font-size-slider">Font Size:</label>
+                <input type="range" id="font-size-slider" min="12" max="24" value="16" aria-label="Adjust font size">
+                <span id="font-size-display">16px</span>
+            </div>
+
+            <div class="setting-group">
+                <label for="contrast-toggle">
+                    <input type="checkbox" id="contrast-toggle" aria-label="Toggle high contrast mode">
+                    High Contrast Mode
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <label for="text-to-speech-toggle">
+                    <input type="checkbox" id="text-to-speech-toggle" aria-label="Toggle text-to-speech">
+                    Text-to-Speech
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <label for="sound-toggle">
+                    <input type="checkbox" id="sound-toggle" checked aria-label="Toggle notification sounds">
+                    Notification Sounds
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <label for="keyboard-help-toggle">
+                    <input type="checkbox" id="keyboard-help-toggle" aria-label="Toggle keyboard shortcuts help">
+                    Show Keyboard Shortcuts
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div id="keyboard-help" class="keyboard-help" role="region" aria-label="Keyboard Shortcuts" hidden>
+        <button class="close-btn" aria-label="Close keyboard shortcuts">×</button>
+        <h2>Keyboard Shortcuts</h2>
+        <ul>
+            <li><kbd>Alt</kbd> + <kbd>A</kbd> - Open Accessibility Settings</li>
+            <li><kbd>Alt</kbd> + <kbd>H</kbd> - Open Keyboard Help</li>
+            <li><kbd>Alt</kbd> + <kbd>M</kbd> - Go to Messages</li>
+            <li><kbd>Alt</kbd> + <kbd>C</kbd> - Go to Contacts</li>
+            <li><kbd>Alt</kbd> + <kbd>U</kbd> - Go to Users</li>
+            <li><kbd>Tab</kbd> - Navigate between elements</li>
+            <li><kbd>Enter</kbd> - Activate buttons/links</li>
+            <li><kbd>Escape</kbd> - Close dialogs</li>
+        </ul>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="app-container" class="app-container">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>AccessChat</h1>
+                    <p>Accessible Chat for Everyone</p>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <h2>Login</h2>
+                    <form id="login-form-element" role="form">
+                        <div class="form-group">
+                            <label for="login-email">Email Address:</label>
+                            <input type="email" id="login-email" placeholder="Enter your email" required aria-required="true" aria-describedby="email-help">
+                            <small id="email-help">Enter the email address associated with your account</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password:</label>
+                            <input type="password" id="login-password" placeholder="Enter your password" required aria-required="true" aria-describedby="password-help">
+                            <small id="password-help">Enter your account password</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" aria-label="Login to your account">Login</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <button type="button" class="link-btn" id="switch-to-register">Register here</button></p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-form" class="auth-form">
+                    <h2>Create Account</h2>
+                    <form id="register-form-element" role="form">
+                        <div class="form-group">
+                            <label for="register-name">Full Name:</label>
+                            <input type="text" id="register-name" placeholder="Enter your full name" required aria-required="true">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-email">Email Address:</label>
+                            <input type="email" id="register-email" placeholder="Enter your email" required aria-required="true">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-password">Password:</label>
+                            <input type="password" id="register-password" placeholder="Enter a password" required aria-required="true">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-confirm-password">Confirm Password:</label>
+                            <input type="password" id="register-confirm-password" placeholder="Confirm your password" required aria-required="true">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" aria-label="Create your account">Register</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <button type="button" class="link-btn" id="switch-to-login">Login here</button></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Screen -->
+        <div id="main-screen" class="screen">
+            <div class="app-layout">
+                <!-- Sidebar Navigation -->
+                <aside class="sidebar" role="navigation" aria-label="Main Navigation">
+                    <div class="sidebar-header">
+                        <h1>AccessChat</h1>
+                        <button id="user-menu-btn" class="user-menu-btn" aria-label="Open user menu" aria-expanded="false">
+                            <span id="user-initial" class="user-initial"></span>
+                        </button>
+                    </div>
+
+                    <nav class="nav-menu" role="navigation">
+                        <button class="nav-item active" id="nav-inbox" aria-current="page" aria-label="Go to Inbox">
+                            <span aria-hidden="true">📬</span> Inbox
+                        </button>
+                        <button class="nav-item" id="nav-contacts" aria-label="Go to Contacts">
+                            <span aria-hidden="true">👥</span> Contacts
+                        </button>
+                        <button class="nav-item" id="nav-users" aria-label="Go to Find Users">
+                            <span aria-hidden="true">🔍</span> Find Users
+                        </button>
+                    </nav>
+
+                    <!-- User Menu Dropdown -->
+                    <div id="user-menu" class="user-menu" role="menu" hidden>
+                        <button class="menu-item" id="profile-btn" role="menuitem" aria-label="View profile">Profile</button>
+                        <button class="menu-item" id="settings-btn" role="menuitem" aria-label="Open settings">Settings</button>
+                        <button class="menu-item" id="logout-btn" role="menuitem" aria-label="Logout">Logout</button>
+                    </div>
+
+                    <div class="sidebar-footer">
+                        <p id="online-status" class="online-status" role="status" aria-live="polite">
+                            <span class="status-indicator online"></span> Online
+                        </p>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main id="main-content" class="main-content" role="main">
+                    <!-- Inbox View -->
+                    <div id="inbox-view" class="view active">
+                        <div class="view-header">
+                            <h2>Messages</h2>
+                            <div class="search-box">
+                                <input type="search" id="inbox-search" placeholder="Search conversations..." aria-label="Search conversations">
+                            </div>
+                        </div>
+
+                        <div id="conversations-list" class="conversations-list" role="region" aria-label="Conversations">
+                            <p class="empty-state">No conversations yet. Start chatting!</p>
+                        </div>
+                    </div>
+
+                    <!-- Contacts View -->
+                    <div id="contacts-view" class="view">
+                        <div class="view-header">
+                            <h2>Contacts</h2>
+                            <button id="add-contact-btn" class="btn btn-small" aria-label="Add new contact">+ Add Contact</button>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="search" id="contacts-search" placeholder="Search contacts..." aria-label="Search contacts">
+                        </div>
+
+                        <div id="contacts-list" class="contacts-list" role="region" aria-label="Your Contacts">
+                            <p class="empty-state">No contacts yet. Add one to get started!</p>
+                        </div>
+                    </div>
+
+                    <!-- Find Users View -->
+                    <div id="users-view" class="view">
+                        <div class="view-header">
+                            <h2>Find Users</h2>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="search" id="users-search" placeholder="Search by name or email..." aria-label="Search for users">
+                        </div>
+
+                        <div id="users-list" class="users-list" role="region" aria-label="Available Users">
+                            <p class="empty-state">Search for users to add them to your contacts.</p>
+                        </div>
+
+                        <div id="online-users" class="online-users" role="region" aria-label="Online Users">
+                            <h3>Online Users</h3>
+                            <div id="online-users-list" class="users-grid">
+                                <p class="empty-state">No users online.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat View -->
+                    <div id="chat-view" class="view">
+                        <div class="chat-header">
+                            <button id="back-to-inbox" class="btn-icon" aria-label="Back to inbox">←</button>
+                            <div class="chat-info">
+                                <h2 id="chat-title"></h2>
+                                <p id="chat-status" role="status" aria-live="polite"></p>
+                            </div>
+                        </div>
+
+                        <div id="messages-container" class="messages-container" role="log" aria-label="Messages" aria-live="polite">
+                            <!-- Messages will be inserted here -->
+                        </div>
+
+                        <div class="message-input-area">
+                            <textarea id="message-input" placeholder="Type your message..." aria-label="Message input"></textarea>
+                            <button id="send-message-btn" class="btn btn-primary" aria-label="Send message">Send</button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Contact Modal -->
+    <div id="add-contact-modal" class="modal" role="dialog" aria-labelledby="add-contact-title" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="add-contact-title">Add Contact</h2>
+                <button class="close-btn" aria-label="Close dialog">×</button>
+            </div>
+            <form id="add-contact-form" role="form">
+                <div class="form-group">
+                    <label for="contact-email">Email Address:</label>
+                    <input type="email" id="contact-email" placeholder="Enter contact email" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="contact-name">Display Name (optional):</label>
+                    <input type="text" id="contact-name" placeholder="Enter display name">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Contact</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Contact Modal -->
+    <div id="edit-contact-modal" class="modal" role="dialog" aria-labelledby="edit-contact-title" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="edit-contact-title">Edit Contact</h2>
+                <button class="close-btn" aria-label="Close dialog">×</button>
+            </div>
+            <form id="edit-contact-form" role="form">
+                <div class="form-group">
+                    <label for="edit-contact-name">Display Name:</label>
+                    <input type="text" id="edit-contact-name" required aria-required="true">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+    <!-- Live Region for Screen Reader Announcements -->
+    <div id="sr-live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/contacts.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/accessibility.js"></script>
+    <script src="js/storage.js"></script>
+</body>
+</html>
+
